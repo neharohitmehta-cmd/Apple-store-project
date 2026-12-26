@@ -61,6 +61,7 @@
     align-items: center;
     gap: 20px;
     border: 2px solid black;
+    flex-direction: column;
 }
 .img-container img {
     height: 200px;
@@ -137,4 +138,14 @@ red{
 }
 .phone-card .color-options button.red{
     background-color: red;
+}
+@media (max-width:600px){
+    .phone-card{
+        width: 90%;
+        margin: 15px auto;
+    }
+    .Navbar{
+        flex-direction: column;
+        gap: 15px;
+    }
 }

@@ -2,8 +2,8 @@
 
 
 
-let colorButtons = document.querySelectorAll(".color-options button");
-colorButtons.forEach(function (button) {
+let colorButtons = document.querySelectorAll(".color-options button")
+   colorButtons.forEach(function (button) {
     button.addEventListener("click", function () {
         let currentGroup = button.parentElement;
         let allButtons = currentGroup.querySelectorAll("button");
@@ -33,33 +33,40 @@ cartButtons.forEach(function (button) {
         console.log("Button Clicked!");
 
 
-        // cartItemBox.innerText += `
-        // <p>${phoneName} - ${phonePrice}</p>`;
 
         let phoneCard = button.parentElement;
 
 
         let phoneName = phoneCard.querySelector("h1").innerText;
         let phonePrice = phoneCard.querySelector("h2").innerText;
-
-
-        console.log(phoneName);
-        console.log(phonePrice);
+let selectedColor =phoneCard.querySelector(".selected").dataset.color;
         cartCount++;
         cartCountBox.innerText = cartCount;
+
         if (cartCount === 1) {
             cartItemBox.innerHTML = "";
         }
         cartItemBox.innerHTML += `
-<p>${phoneName} -${phonePrice}</p>
+        <div class="cart-item">
+<p>${phoneName} -${phonePrice} -${selectedColor}</p>
+<button class="remove-btn">Remove</button>
+</div>
 `;
-        cartItemBox.innerHTML += ` 
-        <p>${phoneName} - ${phonePrice}
-</p>`;
-        console.log(phoneName);
-        console.log(phonePrice);
+
+
 
     });
 
-});
+    cartItemBox.addEventListener("click", function (event) {
+        if (event.target.classList.contains("remove-btn")) {
+            event.target.parentElement.remove();
+            cartCount--;
+            cartCountBox.innerText = cartCount;
 
+        }
+        if(cartCount === 0){
+            cartItemBox.innerHTML ="<p>Your cart is empty.</p>";
+        }
+
+});
+});
